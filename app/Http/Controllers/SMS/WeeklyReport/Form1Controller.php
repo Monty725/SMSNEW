@@ -83,7 +83,9 @@ class Form1Controller extends Controller
             'retail_raw' => !empty($request->retailRaw) ? Helper::sanitizeAutonum($request->retailRaw) : null,
             'retail_refined' => !empty($request->retailRefined) ? Helper::sanitizeAutonum($request->retailRefined) : null,
             'dist_factor' => !empty($request->distFactor) ? Helper::sanitizeAutonum($request->distFactor) : null,
-            'remarks' => !empty($request->remarks) ? Helper::sanitizeAutonum($request->remarks) : null,
+            'remarks' => !empty($request->remarks)
+                ? trim($request->remarks)
+                : null,
             'date_of_bidding' => !empty($request->dateOfBidding) ? Helper::sanitizeAutonum($request->dateOfBidding) : null,
 
         ];
