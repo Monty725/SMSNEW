@@ -212,3 +212,68 @@ table.print-table th,table.print-table td{
 .tbl-condensed>tbody>tr>td, .tbl-condensed>tbody>tr>th, .tbl-condensed>tfoot>tr>td, .tbl-condensed>tfoot>tr>th, .tbl-condensed>thead>tr>td, .tbl-condensed>thead>tr>th {
     padding: 0px !important;
 }
+
+/* Molasses Remarks text wrapping */
+table.molasses-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse;
+}
+
+table.molasses-table td.remarks-cell {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    padding-left: 2px !important;
+    padding-right: 2px !important;
+
+    text-indent: 0 !important;
+    line-height: 1.0 !important;
+    vertical-align: top !important;
+}
+
+/* Print-specific settings */
+@media print {
+    table.molasses-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+    }
+
+    table.molasses-table td.remarks-cell {
+        white-space: pre-wrap !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+    }
+}
+
+/* FORM 1 - Remarks only */
+table.form1-table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse;
+}
+
+/* FORM 1 - Remarks only */
+table.form1-table td.form1-remarks-cell {
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+
+    padding: 2px !important;
+    text-indent: 0 !important;
+    line-height: 1.0 !important;
+    vertical-align: top !important;
+}
+
+@media print {
+    table.form1-table td.form1-remarks-cell {
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+        text-indent: 0 !important;
+    }
+}

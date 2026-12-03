@@ -220,18 +220,16 @@
             </tr>
         </tbody>
     </table>
-    <table class="table-bordered " style="width: 100%">
-
+    <table class="table-bordered molasses-table" style="width: 100%">
         <tr>
             <td colspan="4" class="text-strong">8. Molasses Storage Certificates:</td>
         </tr>
-
 
         @if(!empty($details_arr['MOLASSES']['seriesNos']['RAW']))
             <td colspan="2">
                 <span class="text-strong">RAW :</span>
                 @foreach($details_arr['MOLASSES']['seriesNos']['RAW'] as $sn)
-                {{$sn->seriesFrom}} - {{$sn->seriesTo}} ({{$sn->noOfPcs}}) pcs,
+                    {{$sn->seriesFrom}} - {{$sn->seriesTo}} ({{$sn->noOfPcs}}) pcs,
                 @endforeach
             </td>
         @else
@@ -261,10 +259,14 @@
                 {{$wr->form3->distFactor ?? null}}
             </td>
         </tr>
+
         <tr>
-            <td>Remarks:</td>
-            <td colspan="3">{{$wr->form3->remarks ?? null}}</td>
+            <td style="width: 15%; vertical-align: top;">Remarks:</td>
+            <td colspan="3" class="remarks-cell">
+                {{$wr->form3->remarks ?? null}}
+            </td>
         </tr>
+
     </table>
 
     <table class="sign-table cols-3">

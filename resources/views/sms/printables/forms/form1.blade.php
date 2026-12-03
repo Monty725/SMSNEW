@@ -441,7 +441,7 @@
         </tbody>
     </table>
 
-    <table class="table-bordered" style="width: 100%;">
+    <table class="table-bordered form1-table" style="width: 100%;">
         @php
             $a = 'prices';
 
@@ -511,19 +511,9 @@
             </td>
         </tr>
         <tr>
-            <td>Remarks: </td>
-            <td colspan="9">
-{{--                @php--}}
-{{--                    $currentNet = \App\Swep\Helpers\Helper::toNumber($form1['lkgtc_net']['current'] ?? 0, 4);--}}
-{{--                @endphp--}}
-
-{{--                @if ($currentNet !== '0.000')--}}
-{{--                    LKGTC/NET:--}}
-{{--                    Current: {{ $currentNet }} ||&nbsp;--}}
-{{--                    Previous: {{ \App\Swep\Helpers\Helper::toNumber($prevToDateForm1['lkgtc_net']['current'] ?? 0, 4) }} ||&nbsp;--}}
-{{--                    To Date: {{ \App\Swep\Helpers\Helper::toNumber($toDateForm1['lkgtc_net']['current'] ?? 0, 4) }} ||&nbsp;--}}
-{{--                @endif--}}
-                {{ $wr->form1->remarks ?? null}}
+            <td>Remarks:</td>
+            <td colspan="9" class="form1-remarks-cell">
+                {{ $wr->form1->remarks ?? null }}
             </td>
         </tr>
 
