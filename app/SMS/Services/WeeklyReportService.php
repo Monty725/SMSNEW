@@ -949,24 +949,36 @@ class WeeklyReportService
 
 
         //subsidiaries
+        $effectiveReportNo = !empty($report_no)
+            ? (int) $report_no
+            : (int) $weekly_report->report_no;
+
         if($get == 'toDate'){
             $subs = Subsidiaries::query()
-                ->selectRaw('warehouse_slug, warehouses.alias, warehouses.name, transactionType, sum(current) as current, sum(prev) as prev')
-                ->leftJoin('weekly_reports','weekly_reports.slug','=','sms_subsidiaries.weekly_report_slug')
-                ->join('warehouses','warehouses.slug','=','sms_subsidiaries.warehouse_slug')
-                ->where('sugarType','=','REFINED')
-                ->where('crop_year','=',$weekly_report->crop_year)
-                ->where('mill_code','=', $weekly_report->mill_code)
-                ->where(
-                    'report_no',
-                    '<=',
-                    $report_no ?? ($weekly_report->report_no * 1)
+                ->selectRaw('
+                    warehouse_slug,
+                    warehouses.alias,
+                    warehouses.name,
+                    transactionType,
+                    SUM(current) as current,
+                    SUM(prev) as prev
+                ')
+                ->leftJoin('weekly_reports', 'weekly_reports.slug', '=', 'sms_subsidiaries.weekly_report_slug')
+                ->join('warehouses', 'warehouses.slug', '=', 'sms_subsidiaries.warehouse_slug')
+                ->where('sms_subsidiaries.sugarType', '=', 'REFINED')
+                ->where('weekly_reports.crop_year', '=', $weekly_report->crop_year)
+                ->where('weekly_reports.mill_code', '=', $weekly_report->mill_code)
+                ->whereRaw(
+                    'CAST(weekly_reports.report_no AS UNSIGNED) <= ?',
+                    [$effectiveReportNo]
                 )
-//                ->where('report_no','<=', $report_no != 0 ? $report_no * 1 : $weekly_report->report_no * 1)
-//                ->where('report_no','<=',$report_no ?? $weekly_report->report_no * 1)
-//                ->where('report_no','<=', $report_no)
-                ->groupBy('transactionType','warehouse_slug')
-                ->orderBy('sms_subsidiaries.id','asc')
+                ->where(function ($q) {
+                    $q->where('weekly_reports.status', '=', 1)
+                        ->orWhere('weekly_reports.status', '=', 2)
+                        ->orWhereNull('weekly_reports.status');
+                })
+                ->groupBy('transactionType', 'warehouse_slug')
+                ->orderBy('sms_subsidiaries.id', 'asc')
                 ->get();
 
         }else{
