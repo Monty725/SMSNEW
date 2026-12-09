@@ -164,7 +164,8 @@ class WeeklyReports extends Model
             ->leftJoin('form3a_details','form3a_details.weekly_report_slug','=','weekly_reports.slug')
             ->where('crop_year','=',$this->crop_year)
             ->where('mill_code','=',$this->mill_code)
-            ->where('report_no','<=',$report_no * 1)
+//            ->where('report_no','<=',$report_no * 1)
+            ->whereRaw('CAST(weekly_reports.report_no AS UNSIGNED) <= ?', [(int) $report_no])
             ->where(function($q){
                 $q->where('status','=',1)
                     ->orWhere('status','=',2)
@@ -193,7 +194,8 @@ class WeeklyReports extends Model
             ->leftJoin('form4_details','form4_details.weekly_report_slug','=','weekly_reports.slug')
             ->where('crop_year','=',$this->crop_year)
             ->where('mill_code','=',$this->mill_code)
-            ->where('report_no','<=',$report_no * 1)
+//            ->where('report_no','<=',$report_no * 1)
+            ->whereRaw('CAST(weekly_reports.report_no AS UNSIGNED) <= ?', [(int) $report_no])
             ->where(function($q){
                 $q->where('status','=',1)
                     ->orWhere('status','=',2)
